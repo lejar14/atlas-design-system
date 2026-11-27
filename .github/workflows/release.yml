@@ -1,4 +1,4 @@
-# Release @asyst/atlas from GitHub (no npm registry) and deploy the docs site.
+# Release @asyst/atlas to GitHub Packages (+ git tag) and deploy the docs site.
 #
 # Flow (Changesets):
 #   1. A PR with a .changeset/*.md file is merged.
@@ -7,11 +7,18 @@
 #        - builds the package,
 #        - commits the built package (package.json + dist + README + CHANGELOG)
 #          to the `release` branch,
-#        - tags that commit as v<version>.
+#        - tags that commit as v<version>,
+#        - publishes it to GitHub Packages as @lejar14/atlas (GitHub requires the
+#          scope to match the repo owner; consumers alias it back to @asyst/atlas).
 #   4. The docs site is deployed after every run, built against the same package.
 #
-# Consumers install straight from GitHub:
-#   npm i github:<owner>/<repo>#semver:^0.2.0     (recommended: follows semver tags)
+# Consumers (recommended, fast): .npmrc with
+#   @lejar14:registry=https://npm.pkg.github.com
+#   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}   (classic PAT, read:packages)
+# then  npm i @asyst/atlas@npm:@lejar14/atlas@^0.2.0
+#
+# Fallback, straight from git (slower):
+#   npm i github:<owner>/<repo>#semver:^0.2.0
 #   npm i github:<owner>/<repo>#v0.2.0            (exact version)
 #   npm i github:<owner>/<repo>#release           (latest release)
 #
@@ -29,6 +36,7 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
+  packages: write
 
 jobs:
   release:
@@ -41,6 +49,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@lejar14"
 
       - run: npm ci
 
@@ -63,19 +73,15 @@ jobs:
       # No pending changesets = the version PR was just merged (or nothing to
       # release). Publish the current version to the `release` branch unless
       # its tag already exists.
-      - name: Publish to release branch + tag
+      - name: Publish (release branch + tag, GitHub Packages)
         if: steps.changesets.outputs.hasChangesets == 'false'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           VERSION=$(node -p "require('./packages/atlas/package.json').version")
           TAG="v$VERSION"
-
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
-            echo "$TAG already released — nothing to do."
-            exit 0
-          fi
 
           OUT=$(mktemp -d)
           cp -r packages/atlas/dist packages/atlas/README.md "$OUT"/
@@ -91,22 +97,48 @@ jobs:
             fs.writeFileSync(process.argv[1] + "/package.json", JSON.stringify(p, null, 2) + "\n")
           ' "$OUT"
 
-          cd "$OUT"
-          git init -q
-          git checkout -q -b release
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          # Keep the release branch history: build on top of its last commit.
-          if git fetch -q --depth=1 origin release 2>/dev/null; then
-            git reset -q --soft FETCH_HEAD
+          # 1. Git release branch + tag (fallback install channel).
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "$TAG tag exists — skipping git release."
+          else
+            REL=$(mktemp -d)
+            cp -r "$OUT"/. "$REL"/
+            cd "$REL"
+            git init -q
+            git checkout -q -b release
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            # Keep the release branch history: build on top of its last commit.
+            if git fetch -q --depth=1 origin release 2>/dev/null; then
+              git reset -q --soft FETCH_HEAD
+            fi
+            git add -A
+            git commit -q -m "release: @asyst/atlas $TAG"
+            git tag -a "$TAG" -m "@asyst/atlas $TAG"
+            git push origin release
+            git push origin "$TAG"
+            cd -
           fi
-          git add -A
-          git commit -q -m "release: @asyst/atlas $TAG"
-          git tag -a "$TAG" -m "@asyst/atlas $TAG"
-          git push origin release
-          git push origin "$TAG"
-          echo "Released $TAG → npm i github:${GITHUB_REPOSITORY}#semver:^$VERSION"
+
+          # 2. GitHub Packages (main install channel). Scope must equal the repo owner.
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          PKG="@$OWNER/atlas"
+          if npm view "$PKG@$VERSION" version >/dev/null 2>&1; then
+            echo "$PKG@$VERSION already published — skipping."
+          else
+            node -e '
+              const fs = require("fs"), f = process.argv[1] + "/package.json"
+              const p = JSON.parse(fs.readFileSync(f))
+              p.name = process.argv[2]
+              delete p.private
+              p.repository = { type: "git", url: "git+https://github.com/" + process.argv[3] + ".git", directory: "packages/atlas" }
+              p.publishConfig = { registry: "https://npm.pkg.github.com" }
+              fs.writeFileSync(f, JSON.stringify(p, null, 2) + "\n")
+            ' "$OUT" "$PKG" "$GITHUB_REPOSITORY"
+            (cd "$OUT" && npm publish)
+            echo "Published $PKG@$VERSION → npm i @asyst/atlas@npm:$PKG@^$VERSION"
+          fi
 
   deploy-docs:
     name: Deploy docs site

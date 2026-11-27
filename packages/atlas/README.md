@@ -5,19 +5,25 @@ Built with Tailwind CSS v4 and Radix primitives.
 
 ## Install
 
-Atlas is distributed from GitHub, not the npm registry:
+Atlas is published to GitHub Packages as `@lejar14/atlas` (GitHub requires the
+scope to match the repo owner) and installed under the alias `@asyst/atlas`, so
+imports stay `from "@asyst/atlas"`.
 
-```bash
-npm install github:androsap/atlas-design-system#semver:^0.2.0
-```
+1. Add an `.npmrc` next to `package.json`:
+   ```ini
+   @lejar14:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+   ```
+   GitHub Packages needs a token even for public packages: a classic personal
+   access token with only `read:packages`, in the `GITHUB_TOKEN` environment
+   variable. Never commit the token itself.
+2. Install:
+   ```bash
+   npm install @asyst/atlas@npm:@lejar14/atlas@^0.2.0
+   ```
 
-- `#semver:^0.2.0` — follow compatible releases (recommended)
-- `#v0.2.0` — pin an exact version
-- `#release` — latest build
-
-The dependency is still named `@asyst/atlas` in your `package.json`, so
-imports are `from "@asyst/atlas"`. If the repository is private, the
-installing machine needs GitHub access (SSH key or a token).
+Fallback without a token (slower, straight from git):
+`npm install github:lejar14/atlas-design-system#semver:^0.2.0`.
 
 Peer dependencies: `react >= 18`, `react-dom >= 18`, `tailwindcss >= 4`.
 
