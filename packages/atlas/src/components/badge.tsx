@@ -1,4 +1,4 @@
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 import type { ReactNode } from "react"
 import { cn } from "../lib/utils.js"
 
@@ -10,8 +10,8 @@ export interface BadgeProps {
     color?: BadgeColor
     variant?: BadgeVariant
     size?: BadgeSize
-    leadingIcon?: LucideIcon
-    trailingIcon?: LucideIcon
+    leadingIcon?: AtlasIcon
+    trailingIcon?: AtlasIcon
     /** Renders as a small colored dot instead of a label — a minimal
      * presence/unread indicator, no text. */
     dot?: boolean

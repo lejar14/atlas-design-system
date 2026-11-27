@@ -157,9 +157,9 @@ function typeLabel(propSymbol, decl) {
     const typeNode = propSymbol.declarations?.[0]?.type
     const values = literalsFromTypeNode(typeNode)?.map((v) => v.replace(/^'(.*)'$/, '"$1"')) ?? literalValues(type)
     if (values) return { label: values.join(" | "), values, type }
-    // Prefer the type as written (ReactNode, LucideIcon, BreadcrumbItem[]) over its expansion.
+    // Prefer the type as written (ReactNode, AtlasIcon, BreadcrumbItem[]) over its expansion.
     let label = typeNode ? typeNode.getText().replace(/\s+/g, " ") : checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation)
-    if (/ForwardRefExoticComponent<.*LucideProps/.test(label) || label === "LucideIcon") label = "LucideIcon"
+    if (/AtlasIconProps|LucideProps/.test(label) || label === "AtlasIcon") label = "AtlasIcon"
     if (label.length > 80) label = label.slice(0, 77) + "..."
     return { label, type }
 }
@@ -184,7 +184,7 @@ function exampleValue(name, info) {
     if (t === "Date") return `${name}={new Date()}`
     if (t.endsWith("[]")) return `${name}={[]}`
     if (t.includes("=>")) return `${name}={() => {}}`
-    if (t === "LucideIcon") return `${name}={Icon}`
+    if (t === "AtlasIcon") return `${name}={Icon}`
     return `${name}={...}`
 }
 
@@ -275,7 +275,7 @@ out.push(`- CSS (before Tailwind): \`@import "${pkg.name}/tokens.css";\` then \`
 out.push(`- Let Tailwind scan the components: \`@source "../node_modules/${pkg.name}/dist";\``)
 out.push(`- Import: \`import { Button } from "${pkg.name}"\``)
 out.push(`- Dark mode: set \`data-theme="dark"\` on <html>.`)
-out.push(`- Icon props take a lucide-react component, e.g. \`leadingIcon={Plus}\`.`)
+out.push(`- Icon props (type AtlasIcon) take any icon component, e.g. lucide-react's \`leadingIcon={Plus}\` (install lucide-react in the app for that; Atlas does not ship it).`)
 out.push("")
 out.push("## Components")
 

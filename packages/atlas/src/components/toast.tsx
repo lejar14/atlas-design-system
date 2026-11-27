@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react"
 import * as ToastPrimitive from "@radix-ui/react-toast"
-import { X } from "lucide-react"
+import { X } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 import { NOTIFICATION_ICON, NOTIFICATION_CLASSES, type NotificationColor } from "./notification.js"
 

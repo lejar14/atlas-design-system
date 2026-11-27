@@ -1,6 +1,6 @@
 import { cn } from "../lib/utils.js"
 import { ButtonHTMLAttributes } from "react"
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 
 export type ButtonColor = "brand" | "neutral" | "danger" | "warning" | "success"
 export type ButtonVariant = "primary" | "secondary" | "tertiary"
@@ -10,8 +10,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     color?: ButtonColor
     variant?: ButtonVariant
     size?: ButtonSize
-    leadingIcon?: LucideIcon
-    trailingIcon?: LucideIcon
+    leadingIcon?: AtlasIcon
+    trailingIcon?: AtlasIcon
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

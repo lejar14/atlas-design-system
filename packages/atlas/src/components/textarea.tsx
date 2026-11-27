@@ -1,6 +1,6 @@
 import { cn } from "../lib/utils.js"
 import { forwardRef, TextareaHTMLAttributes, useId } from "react"
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     label?: string
@@ -8,7 +8,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
     error?: boolean
     /** Force the focused visual state, independent of real DOM focus. */
     focused?: boolean
-    trailingIcon?: LucideIcon
+    trailingIcon?: AtlasIcon
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(

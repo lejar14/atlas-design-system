@@ -1,5 +1,5 @@
 import { Fragment, type ElementType } from "react"
-import { ChevronRight, type LucideIcon } from "lucide-react"
+import { ChevronRight, type AtlasIcon } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 
 export type BreadcrumbState = "default" | "hover" | "active"
@@ -9,7 +9,7 @@ export interface BreadcrumbItem {
      * icon-only — pass label anyway; it's still used for the accessible name. */
     label: string
     href?: string
-    icon?: LucideIcon
+    icon?: AtlasIcon
     hideLabel?: boolean
     /** Docs-only: force this item's visual state instead of deriving it from
      * real hover or its position in the trail (the same technique as
