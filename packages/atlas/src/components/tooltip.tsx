@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 
 export const TooltipProvider = TooltipPrimitive.Provider
@@ -31,7 +31,7 @@ export const TOOLTIP_ARROW_CLASSES: Record<TooltipVariant, string> = {
 
 export interface TooltipContentProps extends React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> {
     variant?: TooltipVariant
-    icon?: LucideIcon
+    icon?: AtlasIcon
     title?: string
 }
 

@@ -12,7 +12,9 @@ export default defineConfig({
     target: "es2020",
     outDir: "dist",
     clean: true,
-    sourcemap: true,
+    // No source maps: they doubled the installed size. dist is not minified,
+    // so stack traces stay readable.
+    sourcemap: false,
     // .d.ts is bundled per public entry point.
     dts: {
         entry: {

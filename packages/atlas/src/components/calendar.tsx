@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 import { getMonthGrid, isSameDay, isWeekend, formatMonthLabel, WEEKDAY_HEADERS } from "../lib/calendar-utils.js"
 

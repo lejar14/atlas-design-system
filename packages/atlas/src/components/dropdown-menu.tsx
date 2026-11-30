@@ -2,7 +2,7 @@
 
 import * as RadixDropdown from "@radix-ui/react-dropdown-menu"
 import { ComponentPropsWithoutRef, ElementRef, forwardRef } from "react"
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 
 export const DropdownMenu = RadixDropdown.Root
@@ -59,8 +59,8 @@ export interface DropdownMenuItemProps extends ComponentPropsWithoutRef<typeof R
     /** Docs-only: force the hover/highlighted look without real pointer
      * interaction, for a static side-by-side state comparison. */
     forceHighlighted?: boolean
-    leadingIcon?: LucideIcon
-    trailingIcon?: LucideIcon
+    leadingIcon?: AtlasIcon
+    trailingIcon?: AtlasIcon
 }
 
 export const DropdownMenuItem = forwardRef<ElementRef<typeof RadixDropdown.Item>, DropdownMenuItemProps>(

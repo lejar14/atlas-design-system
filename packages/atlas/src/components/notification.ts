@@ -1,4 +1,4 @@
-import { Info, CheckCircle2, AlertTriangle, XCircle, type LucideIcon } from "lucide-react"
+import { Info, CheckCircle2, AlertTriangle, XCircle, type AtlasIcon } from "../lib/icons.js"
 
 export type NotificationColor = "neutral" | "info" | "success" | "warning" | "danger"
 
@@ -12,7 +12,7 @@ export type NotificationColor = "neutral" | "info" | "success" | "warning" | "da
  * useful for anyone with color-vision deficiency, and for a black & white
  * printout of these docs.
  */
-export const NOTIFICATION_ICON: Record<NotificationColor, LucideIcon> = {
+export const NOTIFICATION_ICON: Record<NotificationColor, AtlasIcon> = {
     neutral: Info,
     info: Info,
     success: CheckCircle2,
