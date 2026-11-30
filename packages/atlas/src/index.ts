@@ -77,3 +77,5 @@ export { Uploader } from "./components/uploader.js"
 export type { UploaderProps } from "./components/uploader.js"
 
 export { cn } from "./lib/utils.js"
+
+export type { AtlasIcon, AtlasIconProps } from "./lib/icons.js"

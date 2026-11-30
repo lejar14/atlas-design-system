@@ -1,6 +1,6 @@
 import { cn } from "../lib/utils.js"
 import { forwardRef, InputHTMLAttributes, useId } from "react"
-import { type LucideIcon } from "lucide-react"
+import { type AtlasIcon } from "../lib/icons.js"
 
 export type InputSize = "sm" | "md" | "lg"
 
@@ -13,8 +13,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
      * compound fields where an adjacent control should visually "own" this
      * input's focus ring. */
     focused?: boolean
-    leadingIcon?: LucideIcon
-    trailingIcon?: LucideIcon
+    leadingIcon?: AtlasIcon
+    trailingIcon?: AtlasIcon
 }
 
 const SIZE_CLASSES: Record<InputSize, string> = {

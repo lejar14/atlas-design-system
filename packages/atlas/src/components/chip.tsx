@@ -1,7 +1,7 @@
 "use client"
 
 import { forwardRef, useId, useState, type ButtonHTMLAttributes, type ReactNode } from "react"
-import { X, type LucideIcon } from "lucide-react"
+import { X, type AtlasIcon } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 
 export type ChipColor = "neutral" | "primary" | "success" | "warning" | "danger"
@@ -15,8 +15,8 @@ export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,
     selected?: boolean
     defaultSelected?: boolean
     onSelectedChange?: (selected: boolean) => void
-    leadingIcon?: LucideIcon
-    trailingIcon?: LucideIcon
+    leadingIcon?: AtlasIcon
+    trailingIcon?: AtlasIcon
     /** Renders a real, independently-clickable remove button in the
      * trailing slot instead of trailingIcon — the classic removable-tag
      * use case. When set, the chip itself is a non-interactive label (a
@@ -85,8 +85,8 @@ function ChipBody({
     children,
 }: {
     size: ChipSize
-    LeadingIcon?: LucideIcon
-    TrailingIcon?: LucideIcon
+    LeadingIcon?: AtlasIcon
+    TrailingIcon?: AtlasIcon
     children: ReactNode
 }) {
     const iconSize = ICON_SIZE[size]

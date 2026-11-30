@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { X, type LucideIcon } from "lucide-react"
+import { X, type AtlasIcon } from "../lib/icons.js"
 import { cn } from "../lib/utils.js"
 import { NOTIFICATION_ICON, NOTIFICATION_CLASSES, type NotificationColor } from "./notification.js"
 
@@ -15,7 +15,7 @@ export interface AlertProps {
      * sits beside the close button in the header instead — the compact
      * shape a Toast borrows for its cramped, floating viewport. */
     layout?: AlertLayout
-    icon?: LucideIcon
+    icon?: AtlasIcon
     title: string
     children?: ReactNode
     actionLabel?: string
