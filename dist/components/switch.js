@@ -86,4 +86,3 @@ const Switch = forwardRef(function Switch2({ color = "neutral", size = "md", lab
 export {
   Switch
 };
-//# sourceMappingURL=switch.js.map

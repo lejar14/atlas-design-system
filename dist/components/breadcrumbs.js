@@ -1,6 +1,6 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { Fragment as Fragment2 } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../lib/icons.js";
 import { cn } from "../lib/utils.js";
 const STATE_CLASSES = {
   default: "text-[var(--neutral500)]",
@@ -44,4 +44,3 @@ function Breadcrumbs({ items, className, linkComponent: Link = "a" }) {
 export {
   Breadcrumbs
 };
-//# sourceMappingURL=breadcrumbs.js.map

@@ -2,7 +2,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "../lib/utils.js";
 import { forwardRef, useEffect, useId, useRef } from "react";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus } from "../lib/icons.js";
 import { mergeRefs } from "../lib/merge-refs.js";
 const BOX_SIZE = { sm: "h-4 w-4", md: "h-5 w-5" };
 const ICON_SIZE = { sm: 11, md: 13 };
@@ -115,4 +115,3 @@ const Checkbox = forwardRef(function Checkbox2({
 export {
   Checkbox
 };
-//# sourceMappingURL=checkbox.js.map

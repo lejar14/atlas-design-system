@@ -51,4 +51,3 @@ export {
   isWeekend,
   startOfMonth
 };
-//# sourceMappingURL=calendar-utils.js.map

@@ -30,4 +30,3 @@ function Spinner({ color = "neutral", size = "md", label = "Loading", className 
 export {
   Spinner
 };
-//# sourceMappingURL=spinner.js.map

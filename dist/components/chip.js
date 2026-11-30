@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { forwardRef, useId, useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../lib/icons.js";
 import { cn } from "../lib/utils.js";
 const SIZE_CLASSES = {
   sm: "h-7 gap-1 px-2.5 text-xs",
@@ -124,4 +124,3 @@ const Chip = forwardRef(function Chip2({
 export {
   Chip
 };
-//# sourceMappingURL=chip.js.map

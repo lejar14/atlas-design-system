@@ -2,7 +2,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays } from "../lib/icons.js";
 import { cn } from "../lib/utils.js";
 import { Calendar } from "./calendar.js";
 import { addMonths, formatDateLabel } from "../lib/calendar-utils.js";
@@ -99,4 +99,3 @@ function DateRangePicker({
 export {
   DateRangePicker
 };
-//# sourceMappingURL=date-range-picker.js.map

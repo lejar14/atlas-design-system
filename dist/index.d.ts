@@ -1,9 +1,17 @@
 import * as react from 'react';
-import { ReactNode, ElementType, ButtonHTMLAttributes, InputHTMLAttributes, ComponentPropsWithoutRef, TextareaHTMLAttributes } from 'react';
-import { LucideIcon } from 'lucide-react';
+import { ComponentType, ReactNode, ElementType, ButtonHTMLAttributes, InputHTMLAttributes, ComponentPropsWithoutRef, TextareaHTMLAttributes } from 'react';
 import * as RadixDropdown from '@radix-ui/react-dropdown-menu';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { ClassValue } from 'clsx';
+
+interface AtlasIconProps {
+    size?: number | string;
+    strokeWidth?: number | string;
+    className?: string;
+    "aria-hidden"?: boolean | "true" | "false";
+}
+/** Any icon component: a lucide-react icon, or your own taking AtlasIconProps. */
+type AtlasIcon = ComponentType<AtlasIconProps>;
 
 type NotificationColor = "neutral" | "info" | "success" | "warning" | "danger";
 /**
@@ -16,7 +24,7 @@ type NotificationColor = "neutral" | "info" | "success" | "warning" | "danger";
  * useful for anyone with color-vision deficiency, and for a black & white
  * printout of these docs.
  */
-declare const NOTIFICATION_ICON: Record<NotificationColor, LucideIcon>;
+declare const NOTIFICATION_ICON: Record<NotificationColor, AtlasIcon>;
 declare const NOTIFICATION_CLASSES: Record<NotificationColor, {
     icon: string;
     title: string;
@@ -32,7 +40,7 @@ interface AlertProps {
      * sits beside the close button in the header instead — the compact
      * shape a Toast borrows for its cramped, floating viewport. */
     layout?: AlertLayout;
-    icon?: LucideIcon;
+    icon?: AtlasIcon;
     title: string;
     children?: ReactNode;
     actionLabel?: string;
@@ -50,8 +58,8 @@ interface BadgeProps {
     color?: BadgeColor;
     variant?: BadgeVariant;
     size?: BadgeSize;
-    leadingIcon?: LucideIcon;
-    trailingIcon?: LucideIcon;
+    leadingIcon?: AtlasIcon;
+    trailingIcon?: AtlasIcon;
     /** Renders as a small colored dot instead of a label — a minimal
      * presence/unread indicator, no text. */
     dot?: boolean;
@@ -66,7 +74,7 @@ interface BreadcrumbItem {
      * icon-only — pass label anyway; it's still used for the accessible name. */
     label: string;
     href?: string;
-    icon?: LucideIcon;
+    icon?: AtlasIcon;
     hideLabel?: boolean;
     /** Docs-only: force this item's visual state instead of deriving it from
      * real hover or its position in the trail (the same technique as
@@ -91,8 +99,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     color?: ButtonColor;
     variant?: ButtonVariant;
     size?: ButtonSize;
-    leadingIcon?: LucideIcon;
-    trailingIcon?: LucideIcon;
+    leadingIcon?: AtlasIcon;
+    trailingIcon?: AtlasIcon;
 }
 declare function buttonClasses({ color, variant, size, }?: {
     color?: ButtonColor;
@@ -142,8 +150,8 @@ interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color
     selected?: boolean;
     defaultSelected?: boolean;
     onSelectedChange?: (selected: boolean) => void;
-    leadingIcon?: LucideIcon;
-    trailingIcon?: LucideIcon;
+    leadingIcon?: AtlasIcon;
+    trailingIcon?: AtlasIcon;
     /** Renders a real, independently-clickable remove button in the
      * trailing slot instead of trailingIcon — the classic removable-tag
      * use case. When set, the chip itself is a non-interactive label (a
@@ -190,8 +198,8 @@ interface DropdownMenuItemProps extends ComponentPropsWithoutRef<typeof RadixDro
     /** Docs-only: force the hover/highlighted look without real pointer
      * interaction, for a static side-by-side state comparison. */
     forceHighlighted?: boolean;
-    leadingIcon?: LucideIcon;
-    trailingIcon?: LucideIcon;
+    leadingIcon?: AtlasIcon;
+    trailingIcon?: AtlasIcon;
 }
 declare const DropdownMenuItem: react.ForwardRefExoticComponent<DropdownMenuItemProps & react.RefAttributes<HTMLDivElement>>;
 
@@ -205,8 +213,8 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size">
      * compound fields where an adjacent control should visually "own" this
      * input's focus ring. */
     focused?: boolean;
-    leadingIcon?: LucideIcon;
-    trailingIcon?: LucideIcon;
+    leadingIcon?: AtlasIcon;
+    trailingIcon?: AtlasIcon;
 }
 declare const Input: react.ForwardRefExoticComponent<InputProps & react.RefAttributes<HTMLInputElement>>;
 
@@ -267,7 +275,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
     error?: boolean;
     /** Force the focused visual state, independent of real DOM focus. */
     focused?: boolean;
-    trailingIcon?: LucideIcon;
+    trailingIcon?: AtlasIcon;
 }
 declare const Textarea: react.ForwardRefExoticComponent<TextareaProps & react.RefAttributes<HTMLTextAreaElement>>;
 
@@ -310,7 +318,7 @@ declare const TOOLTIP_VARIANT_CLASSES: Record<TooltipVariant, string>;
 declare const TOOLTIP_ARROW_CLASSES: Record<TooltipVariant, string>;
 interface TooltipContentProps extends react.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> {
     variant?: TooltipVariant;
-    icon?: LucideIcon;
+    icon?: AtlasIcon;
     title?: string;
 }
 declare const TooltipContent: react.ForwardRefExoticComponent<TooltipContentProps & react.RefAttributes<HTMLDivElement>>;
@@ -329,4 +337,4 @@ declare function Uploader({ maxSizeBytes, accept, multiple, disabled, forceActiv
 
 declare function cn(...inputs: ClassValue[]): string;
 
-export { Alert, type AlertColor, type AlertLayout, type AlertProps, Badge, type BadgeColor, type BadgeProps, type BadgeSize, type BadgeVariant, type BreadcrumbItem, type BreadcrumbState, Breadcrumbs, type BreadcrumbsProps, Button, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, type CalendarProps, Checkbox, type CheckboxColor, type CheckboxProps, type CheckboxSize, Chip, type ChipColor, type ChipProps, type ChipSize, type ChipVariant, DatePicker, type DatePickerProps, type DateRange, DateRangePicker, type DateRangePickerProps, DropdownMenu, DropdownMenuContent, DropdownMenuItem, type DropdownMenuItemProps, type DropdownMenuItemVariant, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Input, type InputProps, type InputSize, NOTIFICATION_CLASSES, NOTIFICATION_ICON, type NotificationColor, Progress, type ProgressColor, type ProgressLayout, type ProgressProps, RadioButton, type RadioButtonProps, type RadioColor, type RadioSize, Spinner, type SpinnerColor, type SpinnerProps, type SpinnerSize, Switch, type SwitchColor, type SwitchProps, type SwitchSize, TOOLTIP_ARROW_CLASSES, TOOLTIP_VARIANT_CLASSES, Textarea, type TextareaProps, type ToastColor, type ToastOptions, Toaster, type ToasterProps, Tooltip, TooltipContent, type TooltipContentProps, TooltipProvider, TooltipTrigger, type TooltipVariant, Uploader, type UploaderProps, buttonClasses, cn, useToast };
+export { Alert, type AlertColor, type AlertLayout, type AlertProps, type AtlasIcon, type AtlasIconProps, Badge, type BadgeColor, type BadgeProps, type BadgeSize, type BadgeVariant, type BreadcrumbItem, type BreadcrumbState, Breadcrumbs, type BreadcrumbsProps, Button, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant, Calendar, type CalendarProps, Checkbox, type CheckboxColor, type CheckboxProps, type CheckboxSize, Chip, type ChipColor, type ChipProps, type ChipSize, type ChipVariant, DatePicker, type DatePickerProps, type DateRange, DateRangePicker, type DateRangePickerProps, DropdownMenu, DropdownMenuContent, DropdownMenuItem, type DropdownMenuItemProps, type DropdownMenuItemVariant, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Input, type InputProps, type InputSize, NOTIFICATION_CLASSES, NOTIFICATION_ICON, type NotificationColor, Progress, type ProgressColor, type ProgressLayout, type ProgressProps, RadioButton, type RadioButtonProps, type RadioColor, type RadioSize, Spinner, type SpinnerColor, type SpinnerProps, type SpinnerSize, Switch, type SwitchColor, type SwitchProps, type SwitchSize, TOOLTIP_ARROW_CLASSES, TOOLTIP_VARIANT_CLASSES, Textarea, type TextareaProps, type ToastColor, type ToastOptions, Toaster, type ToasterProps, Tooltip, TooltipContent, type TooltipContentProps, TooltipProvider, TooltipTrigger, type TooltipVariant, Uploader, type UploaderProps, buttonClasses, cn, useToast };

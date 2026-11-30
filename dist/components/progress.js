@@ -66,4 +66,3 @@ function Progress({
 export {
   Progress
 };
-//# sourceMappingURL=progress.js.map

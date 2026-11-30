@@ -1,7 +1,7 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useEffect, useId, useRef, useState } from "react";
-import { Upload, X, CheckCircle2, AlertCircle } from "lucide-react";
+import { Upload, X, CheckCircle2, AlertCircle } from "../lib/icons.js";
 import { cn } from "../lib/utils.js";
 import { Progress } from "./progress.js";
 function formatBytes(bytes) {
@@ -188,4 +188,3 @@ function Uploader({
 export {
   Uploader
 };
-//# sourceMappingURL=uploader.js.map

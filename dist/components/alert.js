@@ -1,7 +1,7 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X } from "../lib/icons.js";
 import { cn } from "../lib/utils.js";
 import { NOTIFICATION_ICON, NOTIFICATION_CLASSES } from "./notification.js";
 function Alert({
@@ -73,4 +73,3 @@ function Alert({
 export {
   Alert
 };
-//# sourceMappingURL=alert.js.map

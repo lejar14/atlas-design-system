@@ -1,4 +1,4 @@
-import { Info, CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
+import { Info, CheckCircle2, AlertTriangle, XCircle } from "../lib/icons.js";
 const NOTIFICATION_ICON = {
   neutral: Info,
   info: Info,
@@ -43,4 +43,3 @@ export {
   NOTIFICATION_CLASSES,
   NOTIFICATION_ICON
 };
-//# sourceMappingURL=notification.js.map

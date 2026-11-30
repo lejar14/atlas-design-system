@@ -14,4 +14,3 @@ function mergeRefs(...refs) {
 export {
   mergeRefs
 };
-//# sourceMappingURL=merge-refs.js.map

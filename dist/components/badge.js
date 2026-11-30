@@ -96,4 +96,3 @@ function Badge({
 export {
   Badge
 };
-//# sourceMappingURL=badge.js.map

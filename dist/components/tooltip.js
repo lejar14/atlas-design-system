@@ -56,4 +56,3 @@ export {
   TooltipProvider,
   TooltipTrigger
 };
-//# sourceMappingURL=tooltip.js.map
